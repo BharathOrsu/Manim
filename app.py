@@ -550,4 +550,7 @@ cleanup_thread.start()
 if __name__ == '__main__':
     print(f"🐳 Docker available: {DOCKER_AVAILABLE}")
     print(f"🎬 Manim IDE starting on http://localhost:5000")
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    # Disable the reloader by default so render job files written under
+    # `renders/` do not trigger a restart in the middle of a request.
+    debug_mode = os.environ.get('FLASK_DEBUG', '').lower() in ('1', 'true', 'yes')
+    app.run(host='0.0.0.0', port=5000, debug=debug_mode, use_reloader=False)
